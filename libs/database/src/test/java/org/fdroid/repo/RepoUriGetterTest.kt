@@ -180,7 +180,8 @@ internal class RepoUriGetterTest {
     assertEquals("bar", uri3.password)
 
     // Myzel: encoded @ in the username and : in the password survive
-    val uri4 = RepoUriGetter.getUri("https://me%40example.org:pa%3Ass%40word@example.org/fdroid/repo")
+    val uri4 =
+      RepoUriGetter.getUri("https://me%40example.org:pa%3Ass%40word@example.org/fdroid/repo")
     assertEquals("https://example.org/fdroid/repo", uri4.uri.toString())
     assertEquals("me@example.org", uri4.username)
     assertEquals("pa:ss@word", uri4.password)

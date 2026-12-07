@@ -11,6 +11,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import org.fdroid.index.RepoManager
@@ -50,7 +51,8 @@ constructor(
     combine(
         source.newApps,
         source.updatedApps,
-        installedAppsCache.installedApps,
+        // erst, wenn die installierten Apps geladen sind
+        installedAppsCache.installedApps.filterNotNull(),
         updatesManager.updates,
         updatesManager.appsWithIssues,
       ) { new, updated, _, updates, issues ->

@@ -22,6 +22,7 @@ import java.io.ByteArrayInputStream
 import java.io.IOException
 import java.security.DigestInputStream
 import java.security.MessageDigest
+import java.security.Security
 import java.util.concurrent.Callable
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -68,6 +69,7 @@ import org.fdroid.test.TestUtils.decodeHex
 import org.fdroid.test.TestUtils.getRandomString
 import org.fdroid.test.TestUtils.getRes
 import org.fdroid.test.VerifierConstants
+import org.junit.Assume.assumeFalse
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -144,6 +146,25 @@ internal class RepoAdderTest {
       val state1 = awaitItem()
       assertIs<AddRepoError>(state1)
       assertEquals(INVALID_INDEX, state1.errorType)
+    }
+
+    repoAdder.abortAddingRepo()
+    repoAdder.fetchRepositoryInt("https://___Hacker___%E0%A5%A6%E0%A5%AD./fdroid/repo")
+
+    repoAdder.addRepoState.test {
+      val state1 = awaitItem()
+      assertIs<AddRepoError>(state1)
+      assertEquals(INVALID_INDEX, state1.errorType)
+    }
+
+    repoAdder.abortAddingRepo()
+    // This last one is a punycode domain that shouldn't fail validation
+    repoAdder.fetchRepositoryInt("https://münchen.com/fdroid/repo")
+
+    repoAdder.addRepoState.test {
+      val state1 = awaitItem()
+      assertIs<AddRepoError>(state1)
+      assertEquals(IO_ERROR, state1.errorType)
     }
   }
 
@@ -709,6 +730,9 @@ internal class RepoAdderTest {
 
   @Test
   fun testFallbackToV1() = runTest {
+    // TODO remove when verifying signatures with apksig
+    assumeFalse("SHA1 denyAfter 2019" in Security.getProperty("jdk.jar.disabledAlgorithms"))
+
     val url = "http://testy.at.or.at/fdroid/repo/"
     val urlTrimmed = "http://testy.at.or.at/fdroid/repo"
 

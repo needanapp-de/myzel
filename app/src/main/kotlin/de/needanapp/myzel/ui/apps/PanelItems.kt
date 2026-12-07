@@ -67,7 +67,7 @@ constructor(
 
   // wie org.fdroid.ui.apps.MyAppsViewModel.installedAppItems, die Version vom Gerät
   private fun installedItem(item: AppListItem): InstalledAppItem? {
-    val info = installedAppsCache.installedApps.value[item.packageName] ?: return null
+    val info = installedAppsCache.installedApps.value?.get(item.packageName) ?: return null
     return InstalledAppItem(
       packageName = item.packageName,
       name = item.name,

@@ -711,7 +711,7 @@ private class PanelIntents(
     else context.packageManager.getLaunchIntentForPackage(packageName)
 
   val uninstall: Intent? =
-    tools.installedAppsCache().installedApps.value[packageName]?.let { info ->
+    tools.installedAppsCache().installedApps.value?.get(packageName)?.let { info ->
       if (((info.applicationInfo?.flags ?: 0) and FLAG_SYSTEM) != 0) null
       else
         Intent(Intent.ACTION_DELETE).apply {

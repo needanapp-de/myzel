@@ -1,0 +1,4 @@
+• Updates schalten deaktivierte Apps nicht mehr ein
+• Ungültige Adressen beim Hinzufügen einer Paketquelle werden erkannt, statt Myzel abstürzen zu lassen
+• Meine Apps zeigt beim Laden nicht mehr kurz „leer“
+• Datenbank-Umbauten nach einem Update blockieren die Oberfläche nicht mehr

@@ -12,6 +12,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
@@ -53,7 +54,9 @@ constructor(
   @OptIn(ExperimentalCoroutinesApi::class)
   val model: StateFlow<FavoritesModel?> =
     // neu laden, wenn sich Favoriten oder installierte Apps ändern
-    combine(favoritesManager.favorites, installedAppsCache.installedApps) { favorites, _ ->
+    combine(favoritesManager.favorites, installedAppsCache.installedApps.filterNotNull()) {
+        favorites,
+        _ ->
         favorites
       }
       .flatMapLatest { favorites ->

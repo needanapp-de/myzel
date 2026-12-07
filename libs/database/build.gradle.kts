@@ -1,3 +1,6 @@
+import java.nio.file.Files
+import java.nio.file.Paths
+
 plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.android.ksp)
@@ -118,5 +121,21 @@ dokka {
 class RoomSchemaArgProvider(
   @get:InputDirectory @get:PathSensitive(PathSensitivity.RELATIVE) val schemaDir: File
 ) : CommandLineArgumentProvider {
-  override fun asArguments(): Iterable<String> = listOf("room.schemaLocation=${schemaDir.path}")
+  override fun asArguments(): Iterable<String> =
+    listOf("room.schemaLocation=${pathWithoutSpaces(schemaDir)}")
+
+  // Myzel: KSP nimmt nur Argumente ohne Leerzeichen (\S+=\S+), das Projekt liegt aber unter
+  // „…/WD 500 GB/…“. Dann bekommt Room eine Verknüpfung ohne Leerzeichen auf denselben Ordner.
+  private fun pathWithoutSpaces(dir: File): String {
+    if (dir.path.none(Char::isWhitespace)) return dir.path
+    val target = dir.toPath().toAbsolutePath()
+    val links = Paths.get(System.getProperty("user.home"), ".cache", "room-schemas")
+    val link = links.resolve(Integer.toHexString(target.toString().hashCode()))
+    Files.createDirectories(links)
+    if (!Files.isSymbolicLink(link) || Files.readSymbolicLink(link) != target) {
+      Files.deleteIfExists(link)
+      Files.createSymbolicLink(link, target)
+    }
+    return link.toString()
+  }
 }

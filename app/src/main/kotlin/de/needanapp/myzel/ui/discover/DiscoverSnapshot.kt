@@ -165,14 +165,15 @@ constructor(
 
   /** Wie im DiscoverPresenter von F-Droid. */
   private fun List<SnapshotApp>.toItems(
-    installed: Map<String, PackageInfo>,
+    installed: Map<String, PackageInfo>?,
     repos: List<Repository>,
   ): List<AppDiscoverItem> {
     val proxyConfig = settingsManager.proxyConfig
     return mapNotNull { app ->
       val repository =
         repos.firstOrNull { it.repoId == app.repoId && it.enabled } ?: return@mapNotNull null
-      val isInstalled = installed.contains(app.packageName)
+      // bis die installierten Apps geladen sind, gilt keine als installiert, wie bei F-Droid
+      val isInstalled = installed?.containsKey(app.packageName) == true
       val imageModel = app.icon?.getImageModel(repository, proxyConfig)
       AppDiscoverItem(
         packageName = app.packageName,

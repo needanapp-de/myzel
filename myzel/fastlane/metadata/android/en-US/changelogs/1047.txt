@@ -1,0 +1,4 @@
+• Updates no longer enable disabled apps
+• Invalid addresses are detected when adding a repository instead of crashing Myzel
+• My Apps no longer briefly shows "empty" while loading
+• Database upgrades after an update no longer block the screen
