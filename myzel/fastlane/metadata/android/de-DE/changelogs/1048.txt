@@ -1,0 +1,2 @@
+• App-Namen in Meine Apps und bei den Apps auf der Uhr folgen einem Sprachwechsel, statt in der alten Sprache zu bleiben
+• Kleinere Verbesserungen

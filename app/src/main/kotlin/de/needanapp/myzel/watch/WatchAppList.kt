@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
+import org.fdroid.LocaleChooser.getBestLocale
 import org.fdroid.database.AppVersion
 import org.fdroid.database.FDroidDatabase
 import org.fdroid.download.DownloadRequest
@@ -67,7 +68,10 @@ constructor(
   installer: WatchInstaller,
   @IoDispatcher scope: CoroutineScope,
 ) {
-  private val localeList = LocaleListCompat.getDefault()
+  // Myzel: die Sprache bei jedem Laden holen, nicht einmal beim Start, damit Namen einem
+  // Sprachwechsel folgen
+  private val localeList: LocaleListCompat
+    get() = LocaleListCompat.getDefault()
 
   /** Nach Namen sortiert; null ohne eingerichtete Uhr oder bis der Katalog da ist. */
   @OptIn(ExperimentalCoroutinesApi::class)
@@ -111,7 +115,9 @@ constructor(
             ?.takeIf { it.versionCode > installed.versionCode && it.signedLike(installed) }
         WatchAppItem(
           packageName = packageName,
-          name = app?.name ?: packageName,
+          // Myzel: nicht app.name, das ist der Zwischenspeicher in der Sprache beim letzten Laden
+          // der Paketquelle
+          name = app?.metadata?.name.getBestLocale(localeList) ?: packageName,
           iconModel = PackageName(packageName, backupIcon),
           installed = installed,
           update = update,

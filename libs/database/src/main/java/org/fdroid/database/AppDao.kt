@@ -633,8 +633,9 @@ internal interface AppDaoInt : AppDao {
       val queryBuilder =
         StringBuilder(
           """
-                SELECT repoId, packageName, localizedName, localizedSummary, app.lastUpdated, 
-                       categories, version.antiFeatures, app.isCompatible, app.preferredSigner
+                SELECT repoId, packageName, localizedName, localizedSummary, name, summary,
+                       app.lastUpdated, categories, version.antiFeatures, app.isCompatible,
+                       app.preferredSigner
                 FROM ${AppMetadata.TABLE} AS app
                 JOIN ${RepositoryPreferences.TABLE} AS pref USING (repoId)
                 JOIN PreferredRepo USING (packageName)
@@ -667,8 +668,9 @@ internal interface AppDaoInt : AppDao {
       val queryBuilder =
         StringBuilder(
           """
-                SELECT repoId, packageName, localizedName, localizedSummary, app.lastUpdated,
-                    categories, version.antiFeatures, app.isCompatible, app.preferredSigner
+                SELECT repoId, packageName, localizedName, localizedSummary, name, summary,
+                    app.lastUpdated, categories, version.antiFeatures, app.isCompatible,
+                    app.preferredSigner
                 FROM ${AppMetadata.TABLE} AS app
                 LEFT JOIN ${HighestVersion.TABLE} AS version USING (repoId, packageName)
                 WHERE repoId = :repoId"""
@@ -695,8 +697,9 @@ internal interface AppDaoInt : AppDao {
       val queryBuilder =
         StringBuilder(
           """
-                SELECT repoId, packageName, localizedName, localizedSummary, app.lastUpdated, 
-                     categories, version.antiFeatures, app.isCompatible, app.preferredSigner
+                SELECT repoId, packageName, localizedName, localizedSummary, name, summary, 
+                     app.lastUpdated, categories, version.antiFeatures, app.isCompatible,
+                      app.preferredSigner
                 FROM ${AppMetadata.TABLE} AS app
                 JOIN ${RepositoryPreferences.TABLE} AS pref USING (repoId)
                 JOIN PreferredRepo USING (packageName)
@@ -754,8 +757,9 @@ internal interface AppDaoInt : AppDao {
   @Transaction
   @Query(
     """
-        SELECT repoId, packageName, app.localizedName, app.localizedSummary, app.lastUpdated, 
-               categories, version.antiFeatures, app.isCompatible, app.preferredSigner
+        SELECT repoId, packageName, app.localizedName, app.localizedSummary, app.name, app.summary,
+               app.lastUpdated, categories, version.antiFeatures, app.isCompatible,
+               app.preferredSigner
         FROM ${AppMetadata.TABLE} AS app
         JOIN PreferredRepo USING (packageName)
         JOIN ${AppMetadataFts.TABLE} USING (repoId, packageName)
@@ -771,8 +775,9 @@ internal interface AppDaoInt : AppDao {
   @Transaction
   @Query(
     """
-        SELECT repoId, packageName, app.localizedName, app.localizedSummary, app.lastUpdated, 
-               categories, version.antiFeatures, app.isCompatible, app.preferredSigner
+        SELECT repoId, packageName, app.localizedName, app.localizedSummary, app.name, app.summary,
+               app.lastUpdated, categories, version.antiFeatures, app.isCompatible,
+               app.preferredSigner
         FROM ${AppMetadata.TABLE} AS app
         JOIN ${AppMetadataFts.TABLE} USING (repoId, packageName)
         JOIN PreferredRepo USING (packageName)
@@ -793,8 +798,9 @@ internal interface AppDaoInt : AppDao {
   @Transaction
   @Query(
     """
-        SELECT repoId, packageName, app.localizedName, app.localizedSummary, app.lastUpdated, 
-               categories, version.antiFeatures, app.isCompatible, app.preferredSigner
+        SELECT repoId, packageName, app.localizedName, app.localizedSummary, app.name, app.summary,
+               app.lastUpdated, categories, version.antiFeatures, app.isCompatible,
+               app.preferredSigner
         FROM ${AppMetadata.TABLE} AS app
         LEFT JOIN ${HighestVersion.TABLE} AS version USING (repoId, packageName)
         WHERE repoId = :repoId AND app.rowid IN (
@@ -807,7 +813,7 @@ internal interface AppDaoInt : AppDao {
   @Transaction
   @Query(
     """
-        SELECT repoId, packageName, localizedName, localizedSummary, app.lastUpdated, 
+        SELECT repoId, packageName, localizedName, localizedSummary, name, summary, app.lastUpdated, 
                categories, version.antiFeatures, app.isCompatible, app.preferredSigner
         FROM ${AppMetadata.TABLE} AS app
         LEFT JOIN ${HighestVersion.TABLE} AS version USING (repoId, packageName)
@@ -822,7 +828,7 @@ internal interface AppDaoInt : AppDao {
   @Transaction
   @Query(
     """
-        SELECT repoId, packageName, localizedName, localizedSummary, app.lastUpdated,
+        SELECT repoId, packageName, localizedName, localizedSummary, name, summary, app.lastUpdated, 
                categories, version.antiFeatures, app.isCompatible, app.preferredSigner
         FROM ${AppMetadata.TABLE} AS app
         JOIN ${RepositoryPreferences.TABLE} AS pref USING (repoId)
@@ -841,8 +847,8 @@ internal interface AppDaoInt : AppDao {
   @Transaction
   @SuppressWarnings(QUERY_MISMATCH) // no anti-features needed here
   @Query(
-    """SELECT repoId, packageName, localizedName, localizedSummary, app.lastUpdated, 
-                     categories, app.isCompatible, app.preferredSigner
+    """SELECT repoId, packageName, localizedName, localizedSummary, name, summary, app.lastUpdated, 
+               categories, app.isCompatible, app.preferredSigner
         FROM ${AppMetadata.TABLE} AS app
         JOIN ${RepositoryPreferences.TABLE} AS pref USING (repoId)
         JOIN PreferredRepo USING (packageName)
@@ -854,7 +860,7 @@ internal interface AppDaoInt : AppDao {
 
   @Transaction
   @Query(
-    """SELECT repoId, packageName, app.localizedName, app.localizedSummary, app.lastUpdated, 
+    """SELECT repoId, packageName, localizedName, localizedSummary, name, summary, app.lastUpdated, 
                categories, version.antiFeatures, app.isCompatible, app.preferredSigner
         FROM ${AppMetadata.TABLE} AS app
         LEFT JOIN ${HighestVersion.TABLE} AS version USING (repoId, packageName)

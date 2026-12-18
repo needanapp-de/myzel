@@ -1,0 +1,2 @@
+• App names in My Apps and for the apps on the watch follow a change of language instead of staying in the old one
+• Minor improvements
