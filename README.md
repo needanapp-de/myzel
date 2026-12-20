@@ -1,188 +1,185 @@
 <p align="center">
-  <img src="myzel/fastlane/metadata/android/de-DE/images/featureGraphic.png" alt="Myzel – Freie Apps aus F-Droid und weiteren Paketquellen" width="100%">
+  <img src="myzel/fastlane/metadata/android/en-US/images/featureGraphic.png" alt="Myzel – Free apps from F-Droid and more repositories" width="100%">
 </p>
-
-<p align="center"><b>Deutsch</b> · <a href="README.en.md">English</a></p>
 
 # Myzel
 
-**App-Store für freie Software aus F-Droid-Paketquellen – auch für Wear-OS-Uhren**
+**App store for free software from F-Droid repositories – for Wear OS watches too**
 
-Myzel ist ein App-Store für Android 12 und neuer. Du findest darin freie und quelloffene Apps aus F-Droid,
-IzzyOnDroid und weiteren Paketquellen, installierst sie und hältst sie aktuell – auf dem Handy und auf der Uhr.
-Myzel basiert auf dem offiziellen F-Droid-Client (zurzeit Version 2.0.3) und übernimmt dessen Updates, trägt aber
-das Design von needanapp.de.
+Myzel is an app store for Android 12 and newer. It brings you free and open-source apps from F-Droid, IzzyOnDroid
+and more repositories, installs them and keeps them up to date – on your phone and on your watch. Myzel is based on
+the official F-Droid client (currently version 2.0.3) and follows its updates, but wears the design of
+needanapp.de.
 
 <p>
-  <a href="https://apps.needanapp.de"><img src="myzel/badges/needanapp-repo-de.png" alt="F-Droid-Paketquelle needanapp.de" height="80"></a>
+  <a href="https://apps.needanapp.de"><img src="myzel/badges/needanapp-repo-en.png" alt="F-Droid repository needanapp.de" height="80"></a>
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/needanapp-de/myzel"><img src="myzel/badges/obtainium.png" alt="Get it on Obtainium" height="80"></a>
 </p>
 
-[F-Droid-Repo](https://apps.needanapp.de) · [Myzel im Repo](https://apps.needanapp.de/de.needanapp.myzel/) ·
-Android 12 und neuer · Wear OS 3 und neuer · Lizenz [GPL-3.0](LICENSE) · Herausgeber needanapp.de
+[F-Droid repository](https://apps.needanapp.de) · [Myzel in the repository](https://apps.needanapp.de/de.needanapp.myzel/) ·
+Android 12 and newer · Wear OS 3 and newer · License [GPL-3.0](LICENSE) · Published by needanapp.de
 
-## Installieren
+Languages: English, with German supported in the app as a second language.
 
-Myzel gibt es im F-Droid-Repo von needanapp.de. Füge in einer F-Droid-App (F-Droid, Droid-ify, Neo Store …)
-unter „Paketquellen“ diese Adresse hinzu oder scanne auf [apps.needanapp.de](https://apps.needanapp.de)
-den QR-Code, dann installiere Myzel. Danach aktualisiert sich Myzel selbst.
+## Install
+
+Myzel is available in the F-Droid repository of needanapp.de. Add this address under “Repositories” in an F-Droid
+app (F-Droid, Droid-ify, Neo Store …) or scan the QR code on [apps.needanapp.de](https://apps.needanapp.de), then
+install Myzel. From then on Myzel updates itself.
 
 ```text
 https://apps.needanapp.de/repo?fingerprint=35453386642F44485E4D556E1F631A1F2AD22CA3B02FB2C72B0A9807E5B30488
 ```
 
-Fingerabdruck (SHA-256) des Repo-Schlüssels:
+Fingerprint (SHA-256) of the repository key:
 `35 45 33 86 64 2F 44 48 5E 4D 55 6E 1F 63 1A 1F 2A D2 2C A3 B0 2F B2 C7 2B 0A 98 07 E5 B3 04 88`
 
-Bis Oktober 2026 lag Myzel unter fdroid.needanapp.de. Das ist jetzt die Testing-Quelle mit Vorabversionen
-und verlangt eine Anmeldung. Hast du nur sie eingetragen, füge apps.needanapp.de wie oben hinzu; ab Myzel
-0.22.0 geschieht das beim ersten Start von selbst.
+Until October 2026 Myzel lived at fdroid.needanapp.de. That is now the testing repository with pre-releases and
+requires a login. If it is the only one you added, add apps.needanapp.de as shown above; from Myzel 0.22.0 on this
+happens on the first start by itself.
 
-Die App ist signiert mit dem Schlüssel von needanapp.de (SHA-256 des Zertifikats):
+The app is signed with the key of needanapp.de (SHA-256 of the certificate):
 `C6:0E:A3:B5:6D:A7:0E:60:EF:F5:CB:96:DD:8D:C1:9A:41:86:0A:3E:D4:B2:9A:EB:2A:29:9F:83:3A:63:51:D9`
 
-Bis 0.21.1 trug Myzel einen anderen Schlüssel (`4C:A4:F7:4F:…:D6:FE:D5:47:02`), den die Vorabversionen aus der
-Testing-Quelle weiter tragen. Eine ältere Installation lässt sich deshalb nicht auf 0.22.0 aktualisieren: Sichere
-deine Einstellungen unter Einstellungen › Sicherung, deinstalliere Myzel einmal und installiere es aus
-apps.needanapp.de neu; Myzel Wear auf der Uhr ebenso.
+Up to 0.21.1 Myzel carried a different key (`4C:A4:F7:4F:…:D6:FE:D5:47:02`), which the pre-releases from the
+testing repository still carry. An older installation therefore can't be updated to 0.22.0: back up your settings
+under Settings › Backup, uninstall Myzel once and install it again from apps.needanapp.de; the same goes for Myzel
+Wear on the watch.
 
-Die App für die Uhr musst du nicht selbst installieren: Myzel holt sie bei der Einrichtung der Uhr aus derselben
-Paketquelle und hält sie danach aktuell.
+You don't need to install the watch app yourself: Myzel fetches it from the same repository when you set up the
+watch and keeps it up to date.
 
-## Warnung von Google Play Protect
+## Google Play Protect warning
 
-Auf Handys mit Google-Diensten kann Play Protect Myzel als „schädliche App“ oder „unsichere App“ melden, die
-Installation blockieren oder später vorschlagen, Myzel zu deinstallieren. Myzel ist keine Schadsoftware. Die Warnung
-hat zwei Gründe:
+On phones with Google services, Play Protect may report Myzel as a “harmful app” or “unsafe app”, block the
+installation or later suggest uninstalling it. Myzel is not malware. The warning has two reasons:
 
-- **ADB für die Uhr:** Um Myzel auf eine Wear-OS-Uhr zu bringen, enthält Myzel einen ADB-Client
-  ([libadb-android](https://github.com/MuntashirAkon/libadb-android)). Das ist dieselbe Technik, mit der Entwickler über
-  „Debugging über WLAN“ Apps auf ein Gerät spielen. Play Protect stuft Apps, die das können, pauschal als riskant ein,
-  besonders wenn sie nicht aus dem Play Store kommen.
-- **Rechte eines App-Stores:** Myzel installiert, aktualisiert und entfernt Apps und sieht dafür, welche Apps
-  installiert sind. Das brauchen alle App-Stores, Play Protect bewertet es bei unbekannten Apps trotzdem streng.
+- **ADB for the watch:** To bring Myzel onto a Wear OS watch, Myzel contains an ADB client
+  ([libadb-android](https://github.com/MuntashirAkon/libadb-android)). This is the same technique developers use to put
+  apps on a device via “Wireless debugging”. Play Protect rates apps that can do this as risky across the board,
+  especially when they don't come from the Play Store.
+- **Permissions of an app store:** Myzel installs, updates and removes apps, and for that sees which apps are
+  installed. Every app store needs this, yet Play Protect judges it strictly for apps it doesn't know.
 
-Was Myzel mit ADB macht und was nicht:
+What Myzel does with ADB and what it doesn't:
 
-- ADB kommt nur bei der Einrichtung der Uhr zum Einsatz, und die startest du selbst: Du schaltest auf der Uhr
-  „Debugging über WLAN“ ein und gibst den Kopplungscode der Uhr in Myzel ein.
-- Myzel verbindet sich dabei nur mit einer Uhr. Ein Handy oder Tablet mit „Debugging über WLAN“ lehnt es ab.
-- Auf der Uhr installiert Myzel nur Myzel Wear, gibt ihm die nötigen Rechte (Bluetooth, Benachrichtigungen, Apps
-  installieren) und übergibt einen Schlüssel. Danach schaltet Myzel „Debugging über WLAN“ auf der Uhr wieder ab. Alles
-  Weitere läuft über Bluetooth zwischen Myzel und Myzel Wear.
-- Auf dem Handy selbst nutzt Myzel kein ADB. Myzel schickt keine Daten an Dritte und enthält keine Werbung, kein
-  Tracking und keine Absturzberichte.
-- Der Quellcode liegt offen in diesem Repository, und die App ist mit dem Schlüssel von needanapp.de signiert
-  (Fingerabdruck oben unter „Installieren“).
+- ADB is only used to set up the watch, and you start that yourself: you turn on “Wireless debugging” on the watch
+  and enter the watch's pairing code in Myzel.
+- Myzel only connects to a watch. It refuses a phone or tablet with “Wireless debugging”.
+- On the watch, Myzel only installs Myzel Wear, gives it the permissions it needs (Bluetooth, notifications,
+  installing apps) and hands over a key. Then Myzel turns “Wireless debugging” on the watch off again. Everything
+  after that runs over Bluetooth between Myzel and Myzel Wear.
+- Myzel doesn't use ADB on the phone itself. It sends no data to third parties and contains no ads, no tracking and
+  no crash reports.
+- The source code is open in this repository, and the app is signed with the key of needanapp.de (fingerprint above
+  under “Install”).
 
-So installierst du Myzel trotzdem:
+How to install Myzel anyway:
 
-1. Lade Myzel nur aus apps.needanapp.de oder von den Releases dieser Seite. Wer sichergehen will, vergleicht die
-   Signatur der APK mit dem Fingerabdruck oben, etwa mit `apksigner verify --print-certs myzel-<version>.apk`.
-2. Erscheint beim Installieren die Warnung von Play Protect, tippe auf „Weitere Details“ und dann auf „Trotzdem
-   installieren“. Die Bezeichnungen unterscheiden sich je nach Android-Version leicht. Ob du die App zur Prüfung an
-   Google schickst, kannst du frei entscheiden; an Myzel ändert das nichts.
-3. Hat Play Protect die Installation ganz blockiert oder Myzel deaktiviert: Öffne den Play Store, tippe oben rechts
-   auf dein Profilbild, dann auf „Play Protect“ und das Zahnrad, und schalte „Apps mit Play Protect scannen“
-   vorübergehend aus. Installiere Myzel und schalte die Prüfung danach wieder ein. Meldet Play Protect Myzel später
-   noch einmal, wähle dort, dass du die App behalten möchtest.
+1. Only download Myzel from apps.needanapp.de or from the releases of this page. To be sure, compare the signature of
+   the APK with the fingerprint above, for example with `apksigner verify --print-certs myzel-<version>.apk`.
+2. If the Play Protect warning appears while installing, tap “More details” and then “Install anyway”. The labels
+   differ slightly between Android versions. Whether you send the app to Google for a scan is up to you; it doesn't
+   change Myzel.
+3. If Play Protect blocked the installation completely or disabled Myzel: open the Play Store, tap your profile
+   picture at the top right, then “Play Protect” and the gear, and turn off “Scan apps with Play Protect” for the
+   moment. Install Myzel and turn the scan back on afterwards. If Play Protect reports Myzel again later, choose to
+   keep the app there.
 
-## Bilder
+## Screenshots
 
 <table>
   <tr>
-    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/de-DE/images/phoneScreenshots/01-discover.png" alt="Entdecken: neue und aktualisierte Apps, Kategorien" width="200"><br><sub>Entdecken: neue und aktualisierte Apps, Kategorien</sub></td>
-    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/de-DE/images/phoneScreenshots/02-recent.png" alt="Neu und aktualisiert, über alle Paketquellen" width="200"><br><sub>Neu und aktualisiert, über alle Paketquellen</sub></td>
-    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/de-DE/images/phoneScreenshots/03-details.png" alt="App-Seite mit Optionen: Beta-Updates, Update ignorieren" width="200"><br><sub>App-Seite mit Optionen: Beta-Updates, Update ignorieren</sub></td>
-    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/de-DE/images/phoneScreenshots/04-my-apps.png" alt="Meine Apps: Menü beim langen Drücken auf eine App" width="200"><br><sub>Meine Apps: Menü beim langen Drücken auf eine App</sub></td>
+    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/en-US/images/phoneScreenshots/01-discover.png" alt="Discover: new and updated apps, categories" width="200"><br><sub>Discover: new and updated apps, categories</sub></td>
+    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/en-US/images/phoneScreenshots/02-recent.png" alt="New and updated, across all repositories" width="200"><br><sub>New and updated, across all repositories</sub></td>
+    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/en-US/images/phoneScreenshots/03-details.png" alt="App page with options: beta updates, ignore an update" width="200"><br><sub>App page with options: beta updates, ignore an update</sub></td>
+    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/en-US/images/phoneScreenshots/04-my-apps.png" alt="My apps: the menu on a long press on an app" width="200"><br><sub>My apps: the menu on a long press on an app</sub></td>
   </tr>
   <tr>
-    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/de-DE/images/phoneScreenshots/05-menu.png" alt="Das Myzel-Menü: Favoriten, Uhr, Paketquellen" width="200"><br><sub>Das Myzel-Menü: Favoriten, Uhr, Paketquellen</sub></td>
-    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/de-DE/images/phoneScreenshots/06-repositories.png" alt="Paketquellen ein- und ausschalten oder hinzufügen" width="200"><br><sub>Paketquellen ein- und ausschalten oder hinzufügen</sub></td>
-    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/de-DE/images/phoneScreenshots/07-favorites.png" alt="Favoriten mit dem Menü beim langen Drücken" width="200"><br><sub>Favoriten mit dem Menü beim langen Drücken</sub></td>
-    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/de-DE/images/phoneScreenshots/08-watch.png" alt="Wear-OS-Uhr einrichten und Verbindung testen" width="200"><br><sub>Wear-OS-Uhr einrichten und Verbindung testen</sub></td>
+    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/en-US/images/phoneScreenshots/05-menu.png" alt="The Myzel menu: favorites, watch, repositories" width="200"><br><sub>The Myzel menu: favorites, watch, repositories</sub></td>
+    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/en-US/images/phoneScreenshots/06-repositories.png" alt="Switch repositories on and off or add them" width="200"><br><sub>Switch repositories on and off or add them</sub></td>
+    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/en-US/images/phoneScreenshots/07-favorites.png" alt="Favorites with the menu on a long press" width="200"><br><sub>Favorites with the menu on a long press</sub></td>
+    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/en-US/images/phoneScreenshots/08-watch.png" alt="Set up a Wear OS watch and test the connection" width="200"><br><sub>Set up a Wear OS watch and test the connection</sub></td>
   </tr>
   <tr>
-    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/de-DE/images/phoneScreenshots/09-appearance.png" alt="Darstellung: Stil, hell, dunkel, Farbwelten" width="200"><br><sub>Darstellung: Stil, hell, dunkel, Farbwelten</sub></td>
-    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/de-DE/images/phoneScreenshots/10-install.png" alt="Installieren ohne Nachfrage über Root oder Shizuku" width="200"><br><sub>Installieren ohne Nachfrage über Root oder Shizuku</sub></td>
-    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/de-DE/images/phoneScreenshots/11-watch-category.png" alt="Rubrik „Uhr“: Apps mit Uhr-Version" width="200"><br><sub>Rubrik „Uhr“: Apps mit Uhr-Version</sub></td>
-    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/de-DE/images/phoneScreenshots/12-watch-apps.png" alt="Meine Apps: die Apps auf der Uhr" width="200"><br><sub>Meine Apps: die Apps auf der Uhr</sub></td>
+    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/en-US/images/phoneScreenshots/09-appearance.png" alt="Appearance: style, light, dark, color worlds" width="200"><br><sub>Appearance: style, light, dark, color worlds</sub></td>
+    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/en-US/images/phoneScreenshots/10-install.png" alt="Install without asking via root or Shizuku" width="200"><br><sub>Install without asking via root or Shizuku</sub></td>
+    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/en-US/images/phoneScreenshots/11-watch-category.png" alt="Category “Watch”: apps with a watch version" width="200"><br><sub>Category “Watch”: apps with a watch version</sub></td>
+    <td align="center" width="25%"><img src="myzel/fastlane/metadata/android/en-US/images/phoneScreenshots/12-watch-apps.png" alt="My apps: the apps on the watch" width="200"><br><sub>My apps: the apps on the watch</sub></td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td align="center"><img src="myzel/fastlane/metadata/android/de-DE/images/wearScreenshots/1-ready.png" alt="Myzel auf der Uhr: erreichbar für das Handy" width="160"><br><sub>Myzel auf der Uhr: erreichbar für das Handy</sub></td>
-    <td align="center"><img src="myzel/fastlane/metadata/android/de-DE/images/wearScreenshots/2-connected.png" alt="Myzel auf der Uhr: verbunden mit dem Handy" width="160"><br><sub>Verbunden mit dem Handy</sub></td>
+    <td align="center"><img src="myzel/fastlane/metadata/android/en-US/images/wearScreenshots/1-ready.png" alt="Myzel on the watch: reachable for the phone" width="160"><br><sub>Myzel on the watch: reachable for the phone</sub></td>
+    <td align="center"><img src="myzel/fastlane/metadata/android/en-US/images/wearScreenshots/2-connected.png" alt="Myzel on the watch: connected to the phone" width="160"><br><sub>Connected to the phone</sub></td>
   </tr>
 </table>
 
-## Funktionen
+## Features
 
 ### Apps
 
-- Apps entdecken, suchen, installieren und aktualisieren, auf Wunsch automatisch im Hintergrund
-- Kategorien, „Kürzlich aktualisiert“ und „Neue Apps“ auf der Startseite
-- App-Seite mit Versionen, Änderungen, Signatur, Lizenz und unerwünschten Merkmalen (Werbung, Tracking …)
-- „Meine Apps“ mit Updates, installierten Apps und Installationsverlauf
-- Installation über den Paketinstaller von Android oder ohne Nachfrage über Root oder Shizuku
+- Discover, search, install and update apps, automatically in the background if you like
+- Categories, “Recently updated” and “New apps” on the start page
+- App page with versions, changes, signature, license and anti-features (ads, tracking …)
+- “My apps” with updates, installed apps and installation history
+- Installation via Android's package installer or without asking via root or Shizuku
 
-### Paketquellen
+### Repositories
 
-- F-Droid, IzzyOnDroid und die Paketquelle von needanapp.de sind eingeschaltet
-- Rund 40 weitere bekannte Paketquellen (u. a. Guardian Project, microG, NewPipe) lassen sich mit einem Schalter
-  einschalten
-- Eigene Paketquellen per QR-Code oder Adresse hinzufügen, auch mit Anmeldung und eigenen Spiegelservern
-- Gibt es eine App in mehreren Paketquellen, bestimmt die Reihenfolge, welche bevorzugt wird
+- F-Droid, IzzyOnDroid and the repository of needanapp.de are switched on
+- About 40 more well-known repositories (among them Guardian Project, microG, NewPipe) can be switched on with one
+  switch
+- Add your own repositories by QR code or address, also with a login and your own mirrors
+- If an app is in several repositories, their order decides which one is preferred
 
-### Wear-OS-Uhr
+### Wear OS watch
 
-- Die Uhr einmal über „Debugging über WLAN“ einrichten: Myzel installiert dabei Myzel auf der Uhr und tauscht
-  einen Schlüssel aus
-- Danach installiert, aktualisiert und entfernt Myzel Apps auf der Uhr über Bluetooth, ohne Kabel und ohne
+- Set up the watch once via “Wireless debugging”: Myzel installs Myzel on the watch and exchanges a key
+- After that Myzel installs, updates and removes apps on the watch over Bluetooth, without a cable and without the
   Play Store
-- Rubrik „Uhr“ für Apps mit Uhr-Version, die Apps auf der Uhr samt Updates unter „Meine Apps“
-- Nach einer Installation auf dem Handy fragt Myzel, ob die App auch auf die Uhr soll
-- Getestet mit der Google Pixel Watch 2
+- Category “Watch” for apps with a watch version, the apps on the watch with their updates under “My apps”
+- After an installation on the phone, Myzel asks whether the app should go onto the watch too
+- Tested with the Google Pixel Watch 2
 
-### Favoriten und Sicherung
+### Favorites and backup
 
-- Apps mit dem Myzel-Symbol auf ihrer Seite als Favoriten markieren
-- Paketquellen, Favoriten, Einstellungen und Darstellung in einer Datei sichern und auf einem anderen Gerät
-  einspielen (ohne Passwörter)
+- Mark apps as favorites with the Myzel symbol on their page
+- Back up repositories, favorites, settings and appearance in one file and restore them on another device (without
+  passwords)
 
-### Darstellung
+### Appearance
 
-- Zwei Stile: „NeedAnApp“ (Standard) ist der ruhige Kartenlook von needanapp.de; „Myzel“ sieht aus wie ein Gerät,
-  mit Alu im hellen und Graphit im dunklen Modus, Orange als Signalfarbe und schwarzen Anzeigen in
-  Punktmatrix-Schrift
-- Eigene Farbwelten für hell und dunkel (u. a. Papier, Latte, Nordnacht, Mitternacht, Warnweste, Kupfer) und eine
-  frei wählbare Signalfarbe; alle Schriften bleiben in jeder Kombination gut lesbar
-- Navigation in einer schwebenden Pille unten, zwischen Entdecken, Suche und Meine Apps auch per Wischen; das
-  Myzel ist der Menüknopf
-- Kategorien in Entdecken als Bedienfeld mit allen Gruppen auf einen Blick
-- Hell, dunkel oder wie das System, reines Schwarz, Bewegung und UI-Skalierung
-- Deutsch und Englisch
+- Two styles: “NeedAnApp” (default) is the calm card look of needanapp.de; “Myzel” looks like a device, with
+  aluminium in light and graphite in dark mode, orange as signal color and black displays in a dot-matrix font
+- Own color worlds for light and dark (among them Paper, Latte, Nord Night, Midnight, Hi-Vis, Copper) and a freely
+  chosen signal color; all text stays easy to read in every combination
+- Navigation in a floating pill at the bottom, swipe between Discover, Search and My apps; the Myzel is the menu
+  button
+- Categories in Discover as a panel with all groups at a glance
+- Light, dark or like the system, pure black, motion and UI scaling
+- English, with German supported in the app as a second language
 
-Keine Werbung, kein Tracking, keine Absturzberichte.
+No ads, no tracking, no crash reports.
 
-## Grundlage und Dank
+## Based on and thanks to
 
-- [F-Droid-Client](https://gitlab.com/fdroid/fdroidclient) – Grundlage von Myzel
-- Die Betreiber von F-Droid, IzzyOnDroid und allen weiteren Paketquellen
-- [libadb-android](https://github.com/MuntashirAkon/libadb-android) – ADB-Verbindung zur Uhr bei der Einrichtung
-- [Shizuku](https://github.com/RikkaApps/Shizuku-API) – Installation ohne Nachfrage
-- needanapp-design – die Oberfläche, das Design-Paket von needanapp.de
+- [F-Droid client](https://gitlab.com/fdroid/fdroidclient) – the base of Myzel
+- The people running F-Droid, IzzyOnDroid and all other repositories
+- [libadb-android](https://github.com/MuntashirAkon/libadb-android) – ADB connection to the watch during setup
+- [Shizuku](https://github.com/RikkaApps/Shizuku-API) – installation without asking
+- needanapp-design – the interface, the design package of needanapp.de
 
-## Lizenz
+## License
 
-Myzel ist freie Software unter der GNU General Public License, Version 3 oder neuer, siehe [LICENSE](LICENSE).
-Das Design-Paket needanapp-design steht unter der GNU General Public License, Version 3. Die Bibliotheken von
-F-Droid unter `libs/` stehen unter der [Apache License 2.0](libs/LICENSE).
+Myzel is free software under the GNU General Public License, version 3 or later, see [LICENSE](LICENSE). The design
+package needanapp-design is under the GNU General Public License, version 3. F-Droid's libraries under `libs/` are
+under the [Apache License 2.0](libs/LICENSE).
 
-Einige Symbole von F-Droid stammen von [Picol](http://www.flaticon.com/authors/picol),
-[Icomoon](http://www.flaticon.com/authors/icomoon) und [Dave Gandy](http://www.flaticon.com/authors/dave-gandy)
-über [Flaticon](http://www.flaticon.com) oder von Google und stehen unter
-[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); weitere stammen aus den
-[Material Design Icons](https://github.com/google/material-design-icons) unter
+Some of F-Droid's icons come from [Picol](http://www.flaticon.com/authors/picol),
+[Icomoon](http://www.flaticon.com/authors/icomoon) and [Dave Gandy](http://www.flaticon.com/authors/dave-gandy) via
+[Flaticon](http://www.flaticon.com) or from Google and are under
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); others come from the
+[Material Design Icons](https://github.com/google/material-design-icons) under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

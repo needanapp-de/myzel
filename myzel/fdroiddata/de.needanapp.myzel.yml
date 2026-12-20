@@ -1,11 +1,11 @@
-# Entwurf für fdroiddata (metadata/de.needanapp.myzel.yml), noch nicht eingereicht. Zwei Builds je
-# Version: Myzel fürs Handy (versionCode 1000 + n) und Myzel Wear als Uhr-Version desselben Pakets
-# (versionCode n, darunter wie bei Catima; Merkmal android.hardware.type.watch). F-Droid signiert
-# beide mit demselben Schlüssel, deshalb nimmt Myzel die Uhr-Version aus dieser Paketquelle
-# (de.needanapp.myzel.watch.MyzelWearSource). Aus den Quellen baubar erst ab 0.23.0: Bis 0.22.1 lag
-# das Design-Paket (Submodul myzel/needanapp-design) nicht öffentlich, seitdem kommt es von
-# github.com/needanapp-de/needanapp-design. scandelete wie bei F-Droid Basic (org.fdroid.basic):
-# Testdateien mit JARs, die der Scanner sonst beanstandet.
+# Draft for fdroiddata (metadata/de.needanapp.myzel.yml), not submitted yet. Two builds per
+# version: Myzel for the phone (versionCode 1000 + n) and Myzel Wear as the watch version of the
+# same package (versionCode n, below it as with Catima; feature android.hardware.type.watch).
+# F-Droid signs both with the same key, so Myzel takes the watch version from this repository
+# (de.needanapp.myzel.watch.MyzelWearSource). Buildable from source only from 0.23.0 on: up to
+# 0.22.1 the design package (submodule myzel/needanapp-design) was not public; since then it comes
+# from github.com/needanapp-de/needanapp-design. scandelete as in F-Droid Basic (org.fdroid.basic):
+# test files with JARs the scanner would otherwise flag.
 Categories:
   - System
 License: GPL-3.0-or-later
