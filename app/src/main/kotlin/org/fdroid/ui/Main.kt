@@ -23,6 +23,7 @@ import de.needanapp.myzel.ui.history.History
 import de.needanapp.myzel.ui.nav.extraNavigationEntries
 import de.needanapp.myzel.ui.nav.toEntries
 import de.needanapp.myzel.ui.search.GlobalSearch
+import de.needanapp.myzel.ui.search.toSearchRepositories
 import de.needanapp.myzel.ui.settings.Settings
 import org.fdroid.search.SavedSearch
 import org.fdroid.ui.apps.myAppsEntry
@@ -87,6 +88,13 @@ fun Main(onListeningForIntent: () -> Unit = {}) {
               viewModel.savedSearchesFlow.collectAsStateWithLifecycle().value
             override val categories: List<CategoryItem>? =
               viewModel.categories.collectAsStateWithLifecycle(null).value
+            // Myzel: Namen erst hier auslesen, damit sie einem Wechsel der Sprache folgen
+            override val repositories =
+              viewModel.repositories
+                .collectAsStateWithLifecycle()
+                .value
+                .orEmpty()
+                .toSearchRepositories()
             override val autoShowKeyboard: Boolean =
               viewModel.autoShowKeyboard.collectAsStateWithLifecycle().value
             override val showKeyboard: Boolean = showSearchKeyboard

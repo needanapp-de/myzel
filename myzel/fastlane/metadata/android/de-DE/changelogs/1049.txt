@@ -1,0 +1,3 @@
+• Suche: eine Paketquelle antippen und alle ihre Apps ansehen
+• In der App-Liste einer Paketquelle steht das Suchfeld gleich oben und sucht nur in dieser Quelle
+• Kleinere Verbesserungen

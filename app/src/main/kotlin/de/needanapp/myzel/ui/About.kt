@@ -13,7 +13,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Article
 import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Storefront
 import androidx.compose.material.icons.outlined.VolunteerActivism
@@ -49,7 +48,6 @@ import org.fdroid.ui.utils.openUriSafe
 private const val WEBSITE_URL = "https://needanapp.de"
 private const val SOURCE_URL = "https://github.com/needanapp-de/myzel"
 private const val FDROID_URL = "https://f-droid.org"
-private const val FDROID_FORUM_URL = "https://forum.f-droid.org"
 private const val FDROID_DONATE_URL = "https://f-droid.org/donate/"
 private const val LICENSE_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
 private const val HEADER_ICON_SIZE = 96
@@ -133,15 +131,7 @@ private fun AboutList(
             onClick = { uriHandler.openUriSafe(FDROID_URL) },
           )
         }
-        row {
-          ListRow(
-            it,
-            stringResource(R.string.about_forum),
-            summary = FDROID_FORUM_URL.removePrefix("https://"),
-            icon = Icons.Outlined.Forum,
-            onClick = { uriHandler.openUriSafe(FDROID_FORUM_URL) },
-          )
-        }
+        // kein Link auf forum.f-droid.org: das F-Droid-Forum leistet keinen Support für Myzel
         row {
           ListRow(
             it,

@@ -1,0 +1,3 @@
+• Search: tap a repository to see all of its apps
+• The app list of a repository now has its search field right at the top and searches only that repository
+• Minor improvements

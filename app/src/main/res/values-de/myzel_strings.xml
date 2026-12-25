@@ -373,6 +373,7 @@
     <string name="myzel_repo_login_saved">Gespeichert, die Paketquelle lädt neu</string>
     <string name="myzel_repo_add_unauthorized">Die Paketquelle verlangt eine Anmeldung. Geh zurück und gib unter „Mit Anmeldung“ Benutzername und Passwort ein; hast du schon welche eingegeben, prüfe sie.</string>
     <string name="myzel_repo_unauthorized_hint">Die Paketquelle verlangt eine Anmeldung: Benutzername und Passwort unten unter „Anmeldung“ eintragen.</string>
+    <string name="myzel_search_in_repository">In dieser Quelle suchen</string>
     <string name="myzel_search_no_results">Keine Apps gefunden</string>
     <string name="myzel_search_no_results_hint">Versuche es mit weniger Suchbegriffen oder schalte weitere Paketquellen ein.</string>
     <string name="myzel_metered_confirm">Trotzdem laden</string>

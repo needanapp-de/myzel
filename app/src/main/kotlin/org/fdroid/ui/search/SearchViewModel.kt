@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
 import kotlinx.coroutines.launch
+import org.fdroid.index.RepoManager
 import org.fdroid.search.SearchHelper.isSearchable
 import org.fdroid.search.SearchManager
 import org.fdroid.settings.SettingsManager
@@ -17,11 +18,14 @@ constructor(
   app: Application,
   private val searchManager: SearchManager,
   private val settingsManager: SettingsManager,
+  repoManager: RepoManager,
 ) : AndroidViewModel(app), SearchActions {
 
   val searchResults = searchManager.searchResults
   val savedSearchesFlow = searchManager.savedSearches
   val categories = searchManager.categories
+  // Myzel
+  val repositories = repoManager.repositoriesState
   val autoShowKeyboard = settingsManager.showSearchKeyboardFlow
 
   override suspend fun onSearch(term: String) {

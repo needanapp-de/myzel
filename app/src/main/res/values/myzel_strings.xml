@@ -378,6 +378,7 @@
     <string name="myzel_repo_login_saved">Saved, the repository reloads</string>
     <string name="myzel_repo_add_unauthorized">The repository asks for a login. Go back and enter a username and password under “With login”; if you already did, check them.</string>
     <string name="myzel_repo_unauthorized_hint">The repository asks for a login: enter a username and password below under “Login”.</string>
+    <string name="myzel_search_in_repository">Search this repository</string>
     <string name="myzel_search_no_results">No apps found</string>
     <string name="myzel_search_no_results_hint">Try fewer search terms or turn on more repositories.</string>
     <string name="myzel_metered_confirm">Download anyway</string>

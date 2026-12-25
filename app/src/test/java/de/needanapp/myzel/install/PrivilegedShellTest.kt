@@ -1,5 +1,6 @@
 package de.needanapp.myzel.install
 
+import java.io.File
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
@@ -14,8 +15,12 @@ internal class PrivilegedShellTest {
 
   @get:Rule val folder = TemporaryFolder()
 
-  /** Eine gewöhnliche Shell statt su oder Shizuku. */
-  private val shell = PrivilegedShell { command -> ProcessBuilder("sh", "-c", command).start() }
+  /** Eine gewöhnliche Shell statt su oder Shizuku; unter Windows die aus Git for Windows. */
+  private val sh =
+    File(System.getenv("ProgramFiles") ?: "", "Git\\bin\\sh.exe")
+      .takeIf { File.separatorChar == '\\' && it.isFile }
+      ?.path ?: "sh"
+  private val shell = PrivilegedShell { command -> ProcessBuilder(sh, "-c", command).start() }
 
   @Test
   fun `pm reads the apk from stdin`() {

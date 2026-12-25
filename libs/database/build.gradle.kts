@@ -1,4 +1,5 @@
 import java.nio.file.Files
+import java.nio.file.LinkOption
 import java.nio.file.Paths
 
 plugins {
@@ -125,17 +126,31 @@ class RoomSchemaArgProvider(
     listOf("room.schemaLocation=${pathWithoutSpaces(schemaDir)}")
 
   // Myzel: KSP nimmt nur Argumente ohne Leerzeichen (\S+=\S+), das Projekt liegt aber unter
-  // „…/WD 500 GB/…“. Dann bekommt Room eine Verknüpfung ohne Leerzeichen auf denselben Ordner.
+  // „…/WD 500 GB/…“ bzw. unter Windows ebenfalls in einem Ordner mit Leerzeichen. Dann bekommt Room
+  // eine Verknüpfung ohne Leerzeichen auf denselben Ordner.
   private fun pathWithoutSpaces(dir: File): String {
     if (dir.path.none(Char::isWhitespace)) return dir.path
     val target = dir.toPath().toAbsolutePath()
     val links = Paths.get(System.getProperty("user.home"), ".cache", "room-schemas")
     val link = links.resolve(Integer.toHexString(target.toString().hashCode()))
     Files.createDirectories(links)
+    if (System.getProperty("os.name").startsWith("Windows")) {
+      // Symbolische Verknüpfungen brauchen unter Windows Adminrechte, eine Junction nicht
+      if (Files.exists(link) && link.toRealPath() == target.toRealPath()) return link.toString()
+      if (Files.exists(link, LinkOption.NOFOLLOW_LINKS)) cmd("rmdir", link.toString())
+      cmd("mklink", "/J", link.toString(), target.toString())
+      return link.toString()
+    }
     if (!Files.isSymbolicLink(link) || Files.readSymbolicLink(link) != target) {
       Files.deleteIfExists(link)
       Files.createSymbolicLink(link, target)
     }
     return link.toString()
+  }
+
+  private fun cmd(vararg args: String) {
+    val process = ProcessBuilder("cmd", "/c", *args).redirectErrorStream(true).start()
+    val output = process.inputStream.bufferedReader().readText()
+    check(process.waitFor() == 0) { "cmd ${args.joinToString(" ")} fehlgeschlagen: $output" }
   }
 }

@@ -28,7 +28,11 @@ import sys
 MYZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(MYZEL)
 FASTLANE = os.path.join(MYZEL, "fastlane", "metadata", "android")
-SDK = os.path.expanduser(os.environ.get("ANDROID_HOME", "~/Android/Sdk"))
+# ANDROID_HOME, sonst der übliche Ort unter Linux bzw. Windows
+SDK = next((p for p in (os.environ.get("ANDROID_HOME"), os.environ.get("ANDROID_SDK_ROOT"),
+                        os.path.expanduser("~/Android/Sdk"), r"C:\Android\Sdk",
+                        os.path.expandvars(r"%LOCALAPPDATA%\Android\Sdk"))
+            if p and os.path.isdir(os.path.join(p, "build-tools"))), os.path.expanduser("~/Android/Sdk"))
 APK_DIR = os.path.join(REPO, "app", "build", "outputs", "apk", "basicDefault")
 WEAR_APK = os.path.join(MYZEL, "wear", "build", "outputs", "apk", "release", "myzel-wear-release.apk")
 # wie wearVersionOffset in myzel/wear/build.gradle.kts: Myzel 1023 gehört zu Myzel Wear 23
@@ -61,11 +65,16 @@ DEBUG_NOTE = {
 def build_tool(name):
     tools = os.path.join(SDK, "build-tools")
     version = sorted(os.listdir(tools), key=lambda v: [int(p) if p.isdigit() else p for p in re.split(r"[.-]", v)])[-1]
-    return os.path.join(tools, version, name)
+    path = os.path.join(tools, version, name)
+    # unter Windows heißen sie aapt2.exe und apksigner.bat
+    for suffix in ("", ".exe", ".bat"):
+        if os.path.isfile(path + suffix):
+            return path + suffix
+    sys.exit(f"Fehlt: {path} (Android-SDK build-tools)")
 
 
 def badging(apk):
-    out = subprocess.run([build_tool("aapt2"), "dump", "badging", apk], capture_output=True, text=True,
+    out = subprocess.run([build_tool("aapt2"), "dump", "badging", apk], capture_output=True, encoding="utf-8",
                          check=True).stdout
     match = re.search(r"^package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'", out, re.MULTILINE)
     return match.groups()
@@ -84,7 +93,7 @@ def wear_apk(app_id, code, version, cert):
                  f"erwartet {app_id} {version} ({expected})")
     if signer(WEAR_APK) != [cert]:
         sys.exit("Myzel Wear ist nicht (nur) mit dem Release-Schlüssel dieser Quelle signiert")
-    out = subprocess.run([build_tool("aapt2"), "dump", "badging", WEAR_APK], capture_output=True, text=True,
+    out = subprocess.run([build_tool("aapt2"), "dump", "badging", WEAR_APK], capture_output=True, encoding="utf-8",
                          check=True).stdout
     if "uses-feature: name='android.hardware.type.watch'" not in out:
         sys.exit("Myzel Wear verlangt das Merkmal android.hardware.type.watch nicht")
@@ -92,7 +101,8 @@ def wear_apk(app_id, code, version, cert):
 
 
 def signer(apk):
-    out = subprocess.run([build_tool("apksigner"), "verify", "--print-certs", apk], capture_output=True, text=True,
+    out = subprocess.run([build_tool("apksigner"), "verify", "--print-certs", apk], capture_output=True,
+                         encoding="utf-8", errors="replace",
                          check=True).stdout
     return re.findall(r"certificate SHA-256 digest: ([0-9a-f]+)", out)
 
@@ -104,7 +114,7 @@ def read(path):
 
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(text + "\n")
 
 
@@ -143,16 +153,18 @@ def metadata(target, app_id, debug):
 def sftp_batch(target, incoming):
     """cd in den Eingang, dann mkdir und put für jede Datei, die APK zuerst; „-“ vor mkdir: vorhandene Ordner sind
     kein Fehler. Das cd steht ohne „-“: Scheitert es, bricht sftp ab, statt im falschen Eingang abzulegen."""
-    lines = [f"lcd {target}", f"cd {incoming}"]
+    # sftp liest „\“ als Escape-Zeichen und der Server will „/“: unter Windows deshalb überall Schrägstriche
+    local = os.path.abspath(target).replace(os.sep, "/")
+    lines = [f'lcd "{local}"', f"cd {incoming}"]
     walk = sorted(os.walk(target), key=lambda entry: (not os.path.relpath(entry[0], target).startswith("repo"), entry[0]))
     for root, dirs, files in walk:
         dirs.sort()
-        rel = os.path.relpath(root, target)
+        rel = os.path.relpath(root, target).replace(os.sep, "/")
         if rel != ".":
             lines.append(f"-mkdir {rel}")
         for name in sorted(files):
             if rel != "." and " " not in name:
-                lines.append(f"put {os.path.join(rel, name)} {os.path.join(rel, name)}")
+                lines.append(f"put {rel}/{name} {rel}/{name}")
     write(os.path.join(target, "sftp-batch.txt"), "\n".join(lines))
 
 

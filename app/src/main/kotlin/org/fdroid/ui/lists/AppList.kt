@@ -1,5 +1,6 @@
 package org.fdroid.ui.lists
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Column
@@ -29,6 +30,7 @@ import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipAnchorPosition.Companion.Below
 import androidx.compose.material3.TooltipDefaults
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarDefaults.enterAlwaysScrollBehavior
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.rememberTooltipState
@@ -61,6 +63,7 @@ import de.needanapp.myzel.ui.compat.TopAppBar
 import de.needanapp.myzel.ui.compat.TopAppBarButton
 import de.needanapp.myzel.ui.lists.AppListRow
 import de.needanapp.myzel.ui.lists.AppsFilter
+import de.needanapp.myzel.ui.search.RepositorySearchField
 import de.needanapp.myzel.ui.search.TopSearchBar
 import org.fdroid.R
 import org.fdroid.database.AppListSortOrder
@@ -78,6 +81,8 @@ fun AppList(
   onBackClicked: () -> Unit,
   onItemClick: (String) -> Unit,
 ) {
+  // Myzel: in einer Paketquelle steht das Suchfeld gleich unter der Kopfleiste
+  val isRepository = appListInfo.list is AppListType.Repository
   var searchActive by rememberSaveable { mutableStateOf(false) }
   val scrollBehavior = enterAlwaysScrollBehavior(rememberTopAppBarState())
 
@@ -120,31 +125,43 @@ fun AppList(
           },
         )
       } else
-        TopAppBar(
-          title = {
-            Text(
-              text = appListInfo.list.title,
-              maxLines = 1,
-              overflow = TextOverflow.MiddleEllipsis,
+        Column {
+          TopAppBar(
+            title = {
+              Text(
+                text = appListInfo.list.title,
+                maxLines = 1,
+                overflow = TextOverflow.MiddleEllipsis,
+              )
+            },
+            navigationIcon = {
+              BackButton(onClick = { if (searchActive) searchActive = false else onBackClicked() })
+            },
+            actions = {
+              if (!isRepository)
+                TopAppBarButton(
+                  imageVector = Icons.AutoMirrored.Default.ManageSearch,
+                  contentDescription = stringResource(R.string.menu_search),
+                  onClick = { searchActive = true },
+                )
+              FilterButton(
+                showFilterBadge = appListInfo.model.showFilterBadge,
+                toggleFilterVisibility = appListInfo.actions::toggleFilterVisibility,
+                modifier =
+                  Modifier.hintAnchor(state = hintAnchor, shape = RoundedCornerShape(16.dp)),
+              )
+            },
+            scrollBehavior = scrollBehavior,
+          )
+          if (isRepository) {
+            RepositorySearchField(
+              onSearch = appListInfo.actions::onSearch,
+              modifier =
+                Modifier.background(TopAppBarDefaults.topAppBarColors().containerColor)
+                  .padding(horizontal = 16.dp, vertical = 8.dp),
             )
-          },
-          navigationIcon = {
-            BackButton(onClick = { if (searchActive) searchActive = false else onBackClicked() })
-          },
-          actions = {
-            TopAppBarButton(
-              imageVector = Icons.AutoMirrored.Default.ManageSearch,
-              contentDescription = stringResource(R.string.menu_search),
-              onClick = { searchActive = true },
-            )
-            FilterButton(
-              showFilterBadge = appListInfo.model.showFilterBadge,
-              toggleFilterVisibility = appListInfo.actions::toggleFilterVisibility,
-              modifier = Modifier.hintAnchor(state = hintAnchor, shape = RoundedCornerShape(16.dp)),
-            )
-          },
-          scrollBehavior = scrollBehavior,
-        )
+          }
+        }
     },
     modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
   ) { paddingValues ->

@@ -36,6 +36,8 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SearchOff
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -56,6 +58,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import de.needanapp.design.components.DeviceDisplay
 import de.needanapp.design.components.EmptyState
@@ -82,6 +85,8 @@ import org.fdroid.search.SearchHelper.isSearchable
 import org.fdroid.ui.categories.CategoryChip
 import org.fdroid.ui.categories.CategoryItem
 import org.fdroid.ui.categories.ChipFlowRow
+import org.fdroid.ui.categories.chipHeight
+import org.fdroid.ui.icons.PackageVariant
 import org.fdroid.ui.lists.AppListType
 import org.fdroid.ui.navigation.NavigationKey
 import org.fdroid.ui.search.SearchInfo
@@ -149,6 +154,7 @@ fun GlobalSearch(
       searchResults = searchResults,
       textFieldState = textFieldState,
       savedSearches = info.savedSearches,
+      repositories = info.repositories,
       onClearSavedSearches = info.actions::onClearSearchHistory,
       onNav = { navKey ->
         // Tastatur vor dem Wechsel selbst schließen, sonst schließt sie spät und wirkt träge
@@ -195,6 +201,25 @@ fun TopSearchBar(
   }
 }
 
+/**
+ * Das Suchfeld einer Paketquelle unter der Kopfleiste ihrer App-Liste: immer sichtbar, die Tastatur
+ * öffnet sich erst beim Antippen.
+ */
+@Composable
+fun RepositorySearchField(onSearch: (String) -> Unit, modifier: Modifier = Modifier) {
+  val state = rememberTextFieldState()
+  SearchField(
+    state = state,
+    onSearch = { onSearch(it) },
+    onSearchCleared = {
+      state.setTextAndPlaceCursorAtEnd("")
+      onSearch("")
+    },
+    placeholder = stringResource(R.string.myzel_search_in_repository),
+    fieldModifier = modifier,
+  )
+}
+
 /** Das Suchfeld: sucht beim Tippen nach kurzer Pause und sofort mit der Suchtaste. */
 @OptIn(FlowPreview::class)
 @Composable
@@ -203,6 +228,8 @@ private fun SearchField(
   onSearch: suspend (String) -> Unit,
   onSearchCleared: () -> Unit,
   modifier: Modifier = Modifier,
+  placeholder: String = stringResource(R.string.search_placeholder),
+  fieldModifier: Modifier = Modifier.padding(end = 8.dp),
 ) {
   val scope = rememberCoroutineScope()
   LaunchedEffect(Unit) {
@@ -221,7 +248,7 @@ private fun SearchField(
   Row(
     verticalAlignment = Alignment.CenterVertically,
     modifier =
-      Modifier.padding(end = 8.dp)
+      fieldModifier
         .fillMaxWidth()
         .height(48.dp)
         .background(scheme.surfaceContainerHigh, CircleShape),
@@ -248,7 +275,7 @@ private fun SearchField(
         Box(contentAlignment = Alignment.CenterStart) {
           if (state.text.isEmpty()) {
             Text(
-              stringResource(R.string.search_placeholder),
+              placeholder,
               style = MaterialTheme.typography.bodyLarge,
               color = scheme.onSurfaceVariant,
             )
@@ -269,14 +296,15 @@ private fun SearchField(
 }
 
 /**
- * Vor der Suche nur der Verlauf, damit die Seite sofort steht (die Kategorien gibt es in
- * Entdecken), danach passende Kategorien und Apps unter Abschnittstiteln.
+ * Vor der Suche die Paketquellen und der Verlauf, damit die Seite sofort steht (die Kategorien gibt
+ * es in Entdecken), danach passende Kategorien und Apps unter Abschnittstiteln.
  */
 @Composable
 private fun SearchContent(
   searchResults: SearchResults?,
   textFieldState: TextFieldState,
   savedSearches: List<SavedSearch>?,
+  repositories: List<SearchRepository>,
   onClearSavedSearches: () -> Unit,
   onNav: (NavigationKey) -> Unit,
   paddingValues: PaddingValues,
@@ -291,6 +319,7 @@ private fun SearchContent(
   val keyboardController = LocalSoftwareKeyboardController.current
   LazyColumn(state = listState, contentPadding = paddingValues, modifier = Modifier.fillMaxSize()) {
     if (searchResults == null) {
+      if (repositories.isNotEmpty()) repositories(repositories, onNav)
       if (!savedSearches.isNullOrEmpty()) {
         pastSearches(
           savedSearches = savedSearches,
@@ -362,6 +391,37 @@ private fun LazyListScope.pastSearches(
       colors = selectedColors(isSelected = false),
       modifier = Modifier.animateItem().clickable { onSearch(item.query) },
     )
+  }
+}
+
+/** Eingeschaltete Paketquellen als Chips; ein Tipp zeigt alle Apps der Quelle. */
+private fun LazyListScope.repositories(
+  repositories: List<SearchRepository>,
+  onNav: (NavigationKey) -> Unit,
+) {
+  item(key = "repositoriesHeader", contentType = "header") {
+    SectionTitle(stringResource(R.string.app_details_repositories))
+  }
+  item(key = "repositories", contentType = "repositories") {
+    ChipFlowRow(Modifier.padding(horizontal = 16.dp)) {
+      repositories.forEach { repo ->
+        AssistChip(
+          onClick = {
+            onNav(NavigationKey.AppList(AppListType.Repository(repo.name, repo.repoId)))
+          },
+          leadingIcon = {
+            Icon(
+              PackageVariant,
+              contentDescription = null,
+              tint = MaterialTheme.colorScheme.primary,
+              modifier = Modifier.size(AssistChipDefaults.IconSize),
+            )
+          },
+          label = { Text(repo.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+          modifier = Modifier.height(chipHeight),
+        )
+      }
+    }
   }
 }
 
